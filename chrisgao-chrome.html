@@ -487,27 +487,18 @@ body{
 
   <div class="sec" id="quickstart">
     <h2 class="center">下载安装</h2>
-    <p class="sub center">3 步搞定，无需 Node.js，全程免费</p>
+    <p class="sub center">下载一个一键包，解压即用，无需 Node.js</p>
     <div style="text-align:center;margin:24px 0;">
-      <a class="btn btn-primary btn-big" href="/Chrisgao-v2.3.0-bundle.zip">⬇️ 一键包 v2.3.0 · 免登录直接下载（推荐）</a>
+      <a class="btn btn-primary btn-big" href="/Chrisgao-v2.3.0-bundle.zip">⬇️ 一键包 v2.3.0 · 免登录直接下载</a>
       <div style="margin-top:10px;font-size:12.5px;color:var(--text3);">34MB · 解压后双击「启动.bat」即可使用</div>
     </div>
     <div class="t-wrap">
       <ol class="steps">
-        <li><span class="s-num">1</span> <span class="step-label">下载文件</span>：
-          <div style="margin-top:4px;">
-            <a href="https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.3.0/chrisgao-chrome-extension-v2.3.0.zip" style="color:var(--accent); font-weight:600;margin-right:16px;">📦 插件包 v2.3.0 .zip</a>
-            <a href="https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.3.0/chrisgao.exe" style="color:var(--accent); font-weight:600;">⚡ chrisgao.exe</a>
-          </div>
-        </li>
-        <li><span class="s-num">2</span> <span class="step-label">安装插件</span>：解压 .zip，打开 <code>chrome://extensions</code> → 开启<strong>开发者模式</strong> → <strong>加载已解压的扩展程序</strong> → 选解压的文件夹（版本应显示 <strong>2.3.0</strong>）</li>
-        <li><span class="s-num">3</span> <span class="step-label">启动后端</span>：双击运行 <code>启动.bat</code> / <code>chrisgao.exe</code>，或在终端执行 <code>chrisgao daemon start</code></li>
-        <li><span class="s-num">4</span> <span class="step-label">更新旧版</span>：先 <code>chrisgao.exe daemon stop</code> → 解压新版覆盖 → <code>chrome://extensions</code> 重新加载扩展（新增 <code>tabGroups</code>、<code>downloads</code> 权限需确认启用）→ 重启 Claude Code / IDE</li>
+        <li><span class="s-num">1</span> <span class="step-label">下载并解压</span>：点击上方按钮下载 <code>Chrisgao-v2.3.0-bundle.zip</code>（约 34MB），解压到任意目录，内含 <code>chrisgao.exe</code>、<code>chrisgao-chrome-extension</code> 文件夹和 <code>启动.bat</code></li>
+        <li><span class="s-num">2</span> <span class="step-label">安装插件</span>：打开 <code>chrome://extensions</code> → 开启<strong>开发者模式</strong> → <strong>加载已解压的扩展程序</strong> → 选解压出来的 <code>chrisgao-chrome-extension</code> 文件夹（版本应显示 <strong>2.3.0</strong>）</li>
+        <li><span class="s-num">3</span> <span class="step-label">启动后端</span>：双击目录里的 <code>启动.bat</code>（或在目录内终端执行 <code>chrisgao.exe daemon start</code>）</li>
+        <li><span class="s-num">4</span> <span class="step-label">更新旧版</span>：先 <code>chrisgao.exe daemon stop</code> → 解压新版覆盖原目录 → <code>chrome://extensions</code> 重新加载扩展（新增 <code>tabGroups</code>、<code>downloads</code> 权限需确认启用）→ 重启 Claude Code / IDE</li>
       </ol>
-    </div>
-    <div class="tip" style="margin-top:16px;">
-      <strong>📦 一键包（推荐）</strong><br>
-      GitHub Release：<a href="https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.3.0/Chrisgao-v2.3.0-bundle.zip" style="color:var(--accent); font-weight:600;">Chrisgao-v2.3.0-bundle.zip</a>（Release 资产名 <code>Chrisgao-v2.3.0-oneclick.zip</code>，内容相同），解压后双击 <code>启动.bat</code>，含完整安装说明
     </div>
     <div class="tip" style="margin-top:16px;">
       <strong>🔧 Claude Code 集成（可选）</strong><br>
@@ -537,26 +528,25 @@ body{
   ---
   第 1 步：确认 Node.js ≥ 18（后台执行 node --version）
 
-  第 2 步：下载两个文件到下载目录
+  第 2 步：下载一键包并解压到下载目录
     Windows: ~/Downloads/   Mac/Linux: ~/Downloads/
     下载链接（v2.3.0）：
-    - chrisgao.exe / chrisgao: https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.3.0/chrisgao.exe
-    - 扩展包: https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.3.0/chrisgao-chrome-extension-v2.3.0.zip
+    https://chrisgao1219.com/Chrisgao-v2.3.0-bundle.zip
+    解压后得到 chrisgao.exe、chrisgao-chrome-extension 文件夹、启动.bat
 
-  第 3 步：解压扩展包
-    Windows: Expand-Archive -Force chrisgao-chrome-extension.zip
-    Mac/Linux: unzip -o chrisgao-chrome-extension.zip
+  第 3 步：解压（若浏览器未自动解压）
+    Windows: Expand-Archive -Force Chrisgao-v2.3.0-bundle.zip
 
   第 4 步：让人类加载扩展（逐字显示）：
     "现在需要你在 Chrome 中加载扩展：
     1. 打开 chrome://extensions/ → 开启右上角 开发者模式
-    2. 点击 加载已解压的扩展程序 → 选择下载目录里的 chrisgao-chrome-extension 文件夹
+    2. 点击 加载已解压的扩展程序 → 选择解压目录里的 chrisgao-chrome-extension 文件夹
     3. 扩展详情 → 打开 在无痕模式下启用
     4. 点击工具栏 Chrisgao 图标 → 确认 Start Serving 已开启
     做完说：好了"
 
-  第 5 步：等人类回复"好了"后，后台执行：
-    chrisgao daemon start
+  第 5 步：等人类回复"好了"后，在解压目录后台执行：
+    chrisgao.exe daemon start
     sleep 3
     curl http://127.0.0.1:12190/status
     确认 "ok":true 且 "extensionConnected":true
