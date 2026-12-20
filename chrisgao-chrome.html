@@ -238,11 +238,12 @@ body{
   <div class="hero-inner">
     <img class="avatar" src="chrisgao-chrome-icon.jpg" alt="Chrisgao" onerror="this.style.display='none'">
     <h1>让你的浏览器<em>替你做</em>重复性工作</h1>
-    <p>说人话就能指挥 AI 自动打开网页、搜索信息、填写表单、抓取数据。直接接管你正在用的 Chrome，复用登录状态。</p>
-    <div class="hero-stat">⚡ 下载即用 · 一个 exe 搞定 · 内置 MCP，无需额外配置</div>
+    <p>说人话就能指挥 AI 自动打开网页、搜索信息、填写表单、抓取数据。直接接管你正在用的 Chrome，复用登录状态，<strong>后台运行不抢焦点</strong>。</p>
+    <div class="hero-stat">⚡ 下载即用 · 34 个 MCP 工具 · 支持 iframe / 表单 / 上传下载 · 不打断你操作</div>
     <div class="btns">
       <a class="btn btn-primary" href="#quickstart">⬇️ 下载安装</a>
       <a class="btn btn-ghost" href="#usage">能做什么 ↓</a>
+      <a class="btn btn-ghost" href="#commands">命令速查 ↓</a>
     </div>
   </div>
 </section>
@@ -271,18 +272,18 @@ body{
     <p class="sub center">直接复用你现有 Chrome 的登录状态，无需重新登录。</p>
     <div class="t-wrap">
       <table>
-        <thead><tr><th></th><th class="pick">Chrisgao</th><th>Playwright</th><th>agent-browser</th></tr></thead>
+        <thead><tr><th></th><th class="pick">Chrisgao v2.3.0</th><th>Playwright</th><th>agent-browser</th></tr></thead>
         <tbody>
           <tr><td>登录状态</td><td class="pick">复用你的 Chrome</td><td class="no">重新登录</td><td>共享窗口</td></tr>
-          <tr><td>可隔离多任务</td><td class="pick">workspace ✓</td><td>独立浏览器 ✓</td><td class="no">✗</td></tr>
-          <tr><td>AI 能直接操控浏览器</td><td class="pick">内置 MCP</td><td>✓</td><td>✓</td></tr>
-          <tr><td>查看网页后台数据</td><td class="pick">✓</td><td>✓</td><td>✓</td></tr>
-          <tr><td>检测网页错误</td><td class="pick">✓</td><td class="no">有限</td><td>✓</td></tr>
-          <tr><td>看懂页面结构</td><td class="pick">精准提取</td><td>精准提取</td><td class="no">原始代码</td></tr>
-          <tr><td>智能错误提示</td><td class="pick">✓</td><td class="no">无</td><td class="no">无</td></tr>
-          <tr><td>上次操作接着来</td><td class="pick">✓</td><td class="no">✗</td><td class="no">✗</td></tr>
-          <tr><td>一句一句交互</td><td class="pick">✓</td><td class="no">无</td><td class="no">无</td></tr>
-          <tr><td>安装难度</td><td class="pick">下载即用</td><td>装驱动(复杂)</td><td>编译 Rust(复杂)</td></tr>
+          <tr><td>后台运行不抢焦点</td><td class="pick">✓ 最小化也可操作</td><td>✓</td><td class="no">共享窗口</td></tr>
+          <tr><td>原生可信输入（click/type/press）</td><td class="pick">✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>页面快照 + @ref（含 iframe）</td><td class="pick">✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>表单 / 上传 / 弹窗 / 文本等待</td><td class="pick">✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>动作后自动观测（增量 / 失败请求 / 页面异常）</td><td class="pick">✓</td><td class="no">有限</td><td>✓</td></tr>
+          <tr><td>页面内带登录态 fetch / 下载跟踪</td><td class="pick">✓</td><td class="no">✗</td><td>✓</td></tr>
+          <tr><td>内置 MCP（Claude Code / Codex 直连）</td><td class="pick">34 个工具</td><td>✓</td><td>✓</td></tr>
+          <tr><td>一句一句交互 / REPL</td><td class="pick">✓</td><td class="no">无</td><td>✓</td></tr>
+          <tr><td>安装难度</td><td class="pick">下载即用</td><td>装驱动（复杂）</td><td>编译 Rust（复杂）</td></tr>
         </tbody>
       </table>
     </div>
@@ -298,14 +299,53 @@ body{
         <p>AI 直接接管你正在用的 Chrome，淘宝、Amazon 等网站已经登录，不用重新登录。</p>
       </div>
       <div class="f-card">
-        <div class="f-icon">⚡</div>
-        <h4>下载即用</h4>
-        <p>不用装 Node.js，不用配环境。下载 .exe + 插件包，2 步搞定。</p>
+        <div class="f-icon">🕶️</div>
+        <h4>后台运行不打扰</h4>
+        <p>新标签页后台打开、归入「Chrisgao」标签组；不激活窗口不抢焦点；点击外部链接抢走焦点会自动切回；Chrome 最小化也能继续操作。</p>
       </div>
       <div class="f-card">
-        <div class="f-icon">🤖</div>
-        <h4>断了自动恢复</h4>
-        <p>daemon 挂了 5 分钟内自动拉起，开机自启。出问题一键诊断，告诉你哪里不对。</p>
+        <div class="f-icon">⚡</div>
+        <h4>下载即用 · 断了自动恢复</h4>
+        <p>不用装 Node.js，解压双击启动；内置 MCP，daemon 挂了 5 分钟内自动拉起，开机自启。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="features">
+    <h2 class="center">核心能力（v2.3.0）</h2>
+    <p class="sub center">看懂页面 → 真实操作 → 表单/文件 → 观测结果，一条链路闭环</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>🎯 @ref 快照 + find 搜索</h3>
+        <p><code>snapshot</code> 返回可访问性树，可交互元素带 <code>@e1 @e2…</code>；<code>find "提交"</code> 只返回带 ref 的命中片段；<code>snapshot -i</code>/<code>-d N</code> 瘦身；支持 open shadow DOM 和 iframe 子树（最多 2 层嵌套）。</p>
+      </div>
+      <div class="card">
+        <h3>🖱️ 原生可信输入</h3>
+        <p><code>click</code>/<code>type</code>/<code>press</code>/<code>focus</code>/<code>hover</code> 走 CDP 真实事件（非合成 JS），兼容 React 受控输入框、Slate/ProseMirror 富文本；支持 <code>ctrl+a</code>、<code>shift+tab</code> 等组合键。</p>
+      </div>
+      <div class="card">
+        <h3>🧾 表单 / 上传 / 弹窗</h3>
+        <p><code>select</code>（按 value/label/index）、<code>check</code>/<code>uncheck</code>、<code>upload</code> 设置文件、<code>fill-form</code> 一次填多字段、<code>dialog accept|dismiss</code> 处理 alert/confirm/prompt、<code>wait --text</code> 等文本出现/消失。</p>
+      </div>
+      <div class="card">
+        <h3>👁️ 动作后自动观测</h3>
+        <p>动作后自动等待网络/渲染稳定（约 1.2s），返回精简快照增量 <code>treeChange</code>、失败请求（4xx/5xx/loadingFailed）、未捕获异常 <code>pageErrors</code>、新开标签页 <code>newTabs</code>、下载 <code>downloads</code>；无变化返回 <code>unchanged</code>。</p>
+      </div>
+      <div class="card">
+        <h3>🕶️ 后台运行与目标锁定</h3>
+        <p>不抢焦点、不切活动 tab；<code>tab pin</code> 锁定目标标签页，关闭后明确报 <code>ERR_TAB_PIN_GONE</code>；<code>tab select</code>/<code>tab find</code> 只锁定不激活；AI 操作的 tab 归入「Chrisgao」标签组。</p>
+      </div>
+      <div class="card">
+        <h3>🔐 登录态 fetch 与下载跟踪</h3>
+        <p><code>fetch &lt;url&gt;</code> 在页面上下文发请求，自动带当前登录 cookie / Service Worker，支持 POST / header / <code>--save-as</code> 写文件；点击导出/下载后 <code>observation.downloads</code> 直接给出文件路径与状态。</p>
+      </div>
+      <div class="card">
+        <h3>🛡️ 基础安全护栏</h3>
+        <p><code>navigate</code> 只允许 http(s) 与 about:blank（拦截 chrome://、file://、javascript: 等）；<code>text</code> 超过 2 万字符截断；快照 500 节点上限；daemon 只监听本机回环 + Bearer token 鉴权。</p>
+      </div>
+      <div class="card">
+        <h3>🛠️ CLI + MCP 双入口</h3>
+        <p>命令行与 Claude Code / Codex 等 MCP 客户端都能用（34 个 MCP 工具）；<code>chrisgao reload</code> 扩展热重载；<code>doctor</code> 一键诊断；<code>repl</code> 交互模式。</p>
       </div>
     </div>
   </div>
@@ -324,8 +364,41 @@ body{
           <tr><td><code>chrisgao update</code></td><td>检查新版本</td><td>一键升级</td></tr>
           <tr><td><code>chrisgao daemon install</code></td><td>开机自启</td><td>重启电脑不用手动启动</td></tr>
           <tr><td><code>chrisgao workspace new</code></td><td>创建隔离窗口</td><td>多任务互不干扰</td></tr>
+          <tr><td><code>chrisgao reload</code></td><td>扩展热重载</td><td>升级后不用去扩展页手动刷新</td></tr>
         </tbody>
       </table>
+    </div>
+  </div>
+
+  <div class="sec" id="commands">
+    <h2 class="center">命令速查</h2>
+    <p class="sub center">命令行 &amp; MCP 同一套能力，MCP 共 34 个工具</p>
+    <div class="t-wrap">
+      <table>
+        <thead><tr><th>命令</th><th>作用</th><th>示例</th></tr></thead>
+        <tbody>
+          <tr><td><code>snapshot</code> / <code>find</code></td><td>页面快照（带 @eN 引用）/ 按文本查找</td><td><code>chrisgao snapshot -i</code> · <code>chrisgao find "提交"</code></td></tr>
+          <tr><td><code>click</code> / <code>type</code> / <code>press</code></td><td>可信点击 / 输入 / 按键</td><td><code>chrisgao click @e5</code> · <code>chrisgao type @e3 "搜索内容"</code> · <code>chrisgao press ctrl+a</code></td></tr>
+          <tr><td><code>focus</code> / <code>hover</code></td><td>聚焦元素（不点击）/ 真实鼠标悬停</td><td><code>chrisgao focus @e3</code> · <code>chrisgao hover #menu-item</code></td></tr>
+          <tr><td><code>select</code> / <code>check</code> / <code>uncheck</code></td><td>下拉框 / 复选框、单选框</td><td><code>chrisgao select #country "US" --by label</code> · <code>chrisgao check #agree</code></td></tr>
+          <tr><td><code>fill-form</code> / <code>upload</code></td><td>一次填多字段 / 上传文件</td><td><code>chrisgao upload #file-input ./photo.jpg</code></td></tr>
+          <tr><td><code>dialog</code></td><td>处理 alert / confirm / prompt</td><td><code>chrisgao dialog accept</code> · <code>chrisgao dialog dismiss</code></td></tr>
+          <tr><td><code>wait</code></td><td>等待元素 / 文本出现或消失</td><td><code>chrisgao wait --text "提交成功" 5000</code> · <code>chrisgao wait --text "加载中" --gone</code></td></tr>
+          <tr><td><code>fetch</code></td><td>页面内带登录 cookie 发请求</td><td><code>chrisgao fetch "/api/orders" --save-as orders.json</code></td></tr>
+          <tr><td><code>tab list / pin / unpin / status</code></td><td>列出 / 锁定 / 解锁目标标签页</td><td><code>chrisgao tab pin 2</code></td></tr>
+          <tr><td><code>tab new / select / find / close</code></td><td>后台新建 / 选择 / 查找 / 关闭标签页</td><td><code>chrisgao tab find youtube</code></td></tr>
+          <tr><td><code>screenshot</code> / <code>text</code> / <code>scroll</code> / <code>eval</code></td><td>截图 / 提取文本 / 滚动 / 执行 JS</td><td><code>chrisgao screenshot page.png</code></td></tr>
+          <tr><td><code>open</code> / <code>--no-observe</code></td><td>打开页面 / 关闭动作后观测</td><td><code>chrisgao open https://example.com --no-observe</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip" style="margin-top:16px;">
+      <strong>💡 动作后观测返回什么？</strong><br>
+      <code>click</code>/<code>type</code>/<code>press</code>/<code>open</code> 默认等待页面稳定，并在 <code>observation</code> 里返回：相对上次快照的增量 <code>treeChange</code>（无变化 <code>unchanged</code>）、本次触发的失败请求 <code>wait.failed</code>、页面异常 <code>pageErrors</code>、新开标签页 <code>newTabs</code>、下载文件 <code>downloads</code>；被 Chrome 抢走的焦点会自动切回并返回 <code>focusRestoredTabId</code>。
+    </div>
+    <div class="tip" style="margin-top:12px;">
+      <strong>🖥️ 后台运行说明</strong><br>
+      human 模式下新开的标签页默认在后台打开并归入「Chrisgao」标签组，不激活窗口、不切走你正在看的页面；<code>tab pin</code> 后可固定操作某个标签页；即使你把 Chrome 最小化，AI 也能继续点击和输入。
     </div>
   </div>
 
@@ -416,24 +489,25 @@ body{
     <h2 class="center">下载安装</h2>
     <p class="sub center">3 步搞定，无需 Node.js，全程免费</p>
     <div style="text-align:center;margin:24px 0;">
-      <a class="btn btn-primary btn-big" href="/Chrisgao-v2.0.1-bundle.zip">⬇️ 一键包 · 免登录直接下载（推荐）</a>
+      <a class="btn btn-primary btn-big" href="/Chrisgao-v2.3.0-bundle.zip">⬇️ 一键包 v2.3.0 · 免登录直接下载（推荐）</a>
       <div style="margin-top:10px;font-size:12.5px;color:var(--text3);">34MB · 解压后双击「启动.bat」即可使用</div>
     </div>
     <div class="t-wrap">
       <ol class="steps">
         <li><span class="s-num">1</span> <span class="step-label">下载文件</span>：
           <div style="margin-top:4px;">
-            <a href="https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.0.1/chrisgao-chrome-extension-v2.0.1.zip" style="color:var(--accent); font-weight:600;margin-right:16px;">📦 插件包 .zip</a>
-            <a href="https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.0.1/chrisgao.exe" style="color:var(--accent); font-weight:600;">⚡ chrisgao.exe</a>
+            <a href="https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.3.0/chrisgao-chrome-extension-v2.3.0.zip" style="color:var(--accent); font-weight:600;margin-right:16px;">📦 插件包 v2.3.0 .zip</a>
+            <a href="https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.3.0/chrisgao.exe" style="color:var(--accent); font-weight:600;">⚡ chrisgao.exe</a>
           </div>
         </li>
-        <li><span class="s-num">2</span> <span class="step-label">安装插件</span>：解压 .zip，打开 <code>chrome://extensions</code> → 开启<strong>开发者模式</strong> → <strong>加载已解压的扩展程序</strong> → 选解压的文件夹</li>
-        <li><span class="s-num">3</span> <span class="step-label">启动后端</span>：双击运行 <code>chrisgao.exe</code>，或在终端执行 <code>chrisgao daemon start</code></li>
+        <li><span class="s-num">2</span> <span class="step-label">安装插件</span>：解压 .zip，打开 <code>chrome://extensions</code> → 开启<strong>开发者模式</strong> → <strong>加载已解压的扩展程序</strong> → 选解压的文件夹（版本应显示 <strong>2.3.0</strong>）</li>
+        <li><span class="s-num">3</span> <span class="step-label">启动后端</span>：双击运行 <code>启动.bat</code> / <code>chrisgao.exe</code>，或在终端执行 <code>chrisgao daemon start</code></li>
+        <li><span class="s-num">4</span> <span class="step-label">更新旧版</span>：先 <code>chrisgao.exe daemon stop</code> → 解压新版覆盖 → <code>chrome://extensions</code> 重新加载扩展（新增 <code>tabGroups</code>、<code>downloads</code> 权限需确认启用）→ 重启 Claude Code / IDE</li>
       </ol>
     </div>
     <div class="tip" style="margin-top:16px;">
       <strong>📦 一键包（推荐）</strong><br>
-      下载 <a href="https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.0.1/Chrisgao-v2.0.1-bundle.zip" style="color:var(--accent); font-weight:600;">Chrisgao-v2.0.1-bundle.zip</a>，解压后双击 <code>启动.bat</code>，含完整安装说明
+      GitHub Release：<a href="https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.3.0/Chrisgao-v2.3.0-bundle.zip" style="color:var(--accent); font-weight:600;">Chrisgao-v2.3.0-bundle.zip</a>（Release 资产名 <code>Chrisgao-v2.3.0-oneclick.zip</code>，内容相同），解压后双击 <code>启动.bat</code>，含完整安装说明
     </div>
     <div class="tip" style="margin-top:16px;">
       <strong>🔧 Claude Code 集成（可选）</strong><br>
@@ -447,7 +521,7 @@ body{
 </div>
 
 <div class="footer">
-  Chrisgao v2.0.1 · <a href="https://github.com/Chrisgao1219/chrisgao-chrome">GitHub</a>
+  Chrisgao v2.3.0 · <a href="https://github.com/Chrisgao1219/chrisgao-chrome">GitHub</a>
 </div>
 
 <!--
@@ -465,9 +539,9 @@ body{
 
   第 2 步：下载两个文件到下载目录
     Windows: ~/Downloads/   Mac/Linux: ~/Downloads/
-    下载链接（v2.0.1）：
-    - chrisgao.exe / chrisgao: https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.0.1/chrisgao.exe
-    - 扩展包: https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.0.1/chrisgao-chrome-extension-v2.0.1.zip
+    下载链接（v2.3.0）：
+    - chrisgao.exe / chrisgao: https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.3.0/chrisgao.exe
+    - 扩展包: https://github.com/Chrisgao1219/chrisgao-chrome/releases/download/v2.3.0/chrisgao-chrome-extension-v2.3.0.zip
 
   第 3 步：解压扩展包
     Windows: Expand-Archive -Force chrisgao-chrome-extension.zip
